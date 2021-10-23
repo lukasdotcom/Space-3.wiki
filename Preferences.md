@@ -230,13 +230,16 @@ The stats entry is another list of dictionaries each dictionary is one attribute
 ### List of Events
 #### Enemy Events
 * death event which is triggered when an enemy dies.
+* shoot event which is triggered when an enemy shoots their weapon.
+* spawn event which is triggered when an enemy spawns.
 * wallBounce event which is triggered when the enemy bounces of the wall.
 #### Global Events
 * gameStart event which is triggered when the game starts.
 * newRound event which is triggered when a new round starts.
 #### Player Events
 * ability event which is triggered when the player uses their ability.
+* shoot event which is triggered when a player shoots their weapon.
 * wallBounce event which is triggered when the player bounces of the wall.
 
 ***
-Note: Last updated for v0.3.0
+Note: Last updated for v0.3.1
