@@ -1,3 +1,3 @@
 # Welcome to the Space-3 wiki!
 
-Currently there are no articles.
+Currently there is only one article for help on how to write the preferences.
