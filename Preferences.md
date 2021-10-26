@@ -152,6 +152,7 @@ These are the default preferences underneath this will be an explanation for eac
 "version": "0.3.3"
 } 
 ```
+## Enemy
 ### AI
 This is used to make the AI for the enemy. This should be a list with dictionaries in it. This list is constantly looped through. To create an action you put a dictionary into the list. The elements in the dictionary should be done like below
 ```
