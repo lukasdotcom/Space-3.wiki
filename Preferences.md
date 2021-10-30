@@ -275,6 +275,6 @@ The stats entry is another list of dictionaries each dictionary is one attribute
 ```
 Color is the color of the object it is in. Color should like like the example above with the one exception of the global backgroundColor which is missing alpha.
 * alpha is how translucent the color is. 0 is transparent and 1 opaque. 
-* blue, green, and red are used together to create the rgb color of your choice. These values should be from 0 to 1 with 0 being none of that color and 1 being all of that color. For some examples of colors go to the [Godot user guide](https://docs.godotengine.org/en/stable/classes/class_color.html) and look under constants.
+* blue, green, and red are used together to create the rgb color of your choice. These values should be from 0 to 1 with 0 being none of that color and 1 being all of that color. For some examples of colors go to the [Godot user guide](https://docs.godotengine.org/en/stable/classes/class_color.html#constants) and look under constants.
 ***
 Note: Last updated for v0.3.4
