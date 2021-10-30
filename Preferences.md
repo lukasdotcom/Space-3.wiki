@@ -100,6 +100,14 @@ These are the default preferences underneath this will be an explanation for eac
 		"green" : 0,
 		"red" : 0
 	},
+	"controls" : {
+		"accelerate" : 16777232,
+		"brake" : 16777234,
+		"right" : 16777233,
+		"left" : 16777231,
+		"shoot" : 32,
+		"ability" : 65
+	},
 	"events": [
 		{
 			"name": "ability",
@@ -149,7 +157,7 @@ These are the default preferences underneath this will be an explanation for eac
 	"reload": 1000,
 	"rotation": 2
 },
-"version": "0.3.3"
+"version": "0.3.4"
 } 
 ```
 ## Enemy
@@ -192,6 +200,13 @@ This is used to ban a certain area where the enemy can not spawn in. You do this
 * brake is how fast the player can fly in reverse.
 * bullet has 2 entries one is color and the other speed. Color is the color of the bullet and is explained [here](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#color), and speed is just how fast the bullet is.
 * color is for the color of the player and is explained [here](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#color).
+* controls is used to edit controls each entry in the dictionary is the control category with the scancode of the key after that for a list of scancodes go to the [godot wiki](https://docs.godotengine.org/en/3.4/classes/class_%40globalscope.html#enum-globalscope-keylist). This is a list of all the different control names:
+	* accelerate is the key to go forwards.
+	* brake is the key to go backwards.
+	* right is the key for turning right.
+	* left is the key for turning left.
+	* shoot is the key used for shooting.
+	* ability is the key used to activate the ability.
 * Events, this is used for the player events for details about this go to [Events](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#events).
 * reload is how fast the player can shoot in milliseconds.
 * rotation is how fast the player can turn in radians per second.
@@ -262,4 +277,4 @@ Color is the color of the object it is in. Color should like like the example ab
 * alpha is how translucent the color is. 0 is transparent and 1 opaque. 
 * blue, green, and red are used together to create the rgb color of your choice. These values should be from 0 to 1 with 0 being none of that color and 1 being all of that color. For some examples of colors go to the [Godot user guide](https://docs.godotengine.org/en/stable/classes/class_color.html) and look under constants.
 ***
-Note: Last updated for v0.3.3
+Note: Last updated for v0.3.4
