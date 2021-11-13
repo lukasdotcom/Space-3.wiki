@@ -77,6 +77,11 @@ These are the default preferences underneath this will be an explanation for eac
 			],
 		}
 	],
+	"rounds" : {
+		"enemyPerRound" : 1,
+		"newRound" : 0,
+		"startEnemy" : 1
+	},
 	"friction": 0.2,
 	"scale": 1.5,
 	"waitAfterDeath": 1
@@ -188,10 +193,15 @@ This is used to ban a certain area where the enemy can not spawn in. You do this
 * reloadConsistency is how much the enemy shooting can vary by ±. Ex if this were 100 than the reloading would vary by ±100 milliseconds.
 * rotation is how fast the enemy can turn in radians per second.
 ## Global
-### Attributes
 * backgroundColor is the color of the background and is explained [here](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#color) just ignore the section about alpha.
 * events is used for global events for details about this go to [Events](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#events).
 * friction is how much friction the game has. This value is how much the speed of the enemy/player is lowered every second. Ex if this were 0.2 then every second the enemy/player's speed would be lowered to 0.2 times what it was at the start(If the enemy/player is not accelerating or braking).
+### Rounds
+Rounds has a few characteristics that are used to customize rounds.
+* enemyPerRound is how many new enemies come every round
+* newRound is the threshold for when a new round is started. Ex if it is 2 then when there are 2 or less enemies a new round is started. Warning this is only checked when an enemy is killed.
+* startEnemy is the amount of enemies the game starts of with.
+Now back to the global characteristics
 * scale is the size of all elements in the game.
 * waitAfterDeath is how long the game waits after the players death to return to the main menu.
 ## Player
@@ -277,4 +287,4 @@ Color is the color of the object it is in. Color should like like the example ab
 * alpha is how translucent the color is. 0 is transparent and 1 opaque. 
 * blue, green, and red are used together to create the rgb color of your choice. These values should be from 0 to 1 with 0 being none of that color and 1 being all of that color. For some examples of colors go to the [Godot user guide](https://docs.godotengine.org/en/stable/classes/class_color.html#constants) and look under constants.
 ***
-Note: Last updated for v0.3.4
+Note: Last updated for v0.4.1
