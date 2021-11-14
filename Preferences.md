@@ -24,14 +24,6 @@ These are the default preferences underneath this will be an explanation for eac
 		}
 	],
 	"accelerate": 500,
-	"bannedSpawn": [
-		[
-			200,
-			1720,
-			200,
-			880
-		]
-	],
 	"brake": -500,
 	"bullet": {
 		"color" : {
@@ -61,6 +53,14 @@ These are the default preferences underneath this will be an explanation for eac
 		"green" : 0.1,
 		"red" : 0.1
 	},
+	"bannedSpawn": [
+		[
+			200,
+			1720,
+			200,
+			880
+		]
+	],
 	"events": [
 		{
 			"name": "newRound",
@@ -87,82 +87,85 @@ These are the default preferences underneath this will be an explanation for eac
 	"waitAfterDeath": 1
 },
 "player": {
-	"abilityReload": 5000,
-	"accelerate": 600,
-	"brake": -600,
-	"bullet": {
+	"player1" : {
+		"abilityReload": 5000,
+		"accelerate": 600,
+		"brake": -600,
+		"bullet": {
+			"color" : {
+				"alpha": 1,
+				"blue": 1,
+				"green" : 1,
+				"red" : 1
+			},
+			"speed": 700
+		},
 		"color" : {
 			"alpha": 1,
 			"blue": 1,
-			"green" : 1,
-			"red" : 1
+			"green" : 0,
+			"red" : 0
 		},
-		"speed": 700
-	},
-	"color" : {
-		"alpha": 1,
-		"blue": 1,
-		"green" : 0,
-		"red" : 0
-	},
-	"controls" : {
-		"accelerate" : 16777232,
-		"brake" : 16777234,
-		"right" : 16777233,
-		"left" : 16777231,
-		"shoot" : 32,
-		"ability" : 65
-	},
-	"events": [
-		{
-			"name": "ability",
-			"stats": [
-				{
-					"path": [
-						"player",
-						"reload"
-					],
-					"time": 2000,
-					"type": "set",
-					"value": 500
-				},
-				{
-					"path": [
-						"player",
-						"bullet",
-						"speed"
-					],
-					"time": 2000,
-					"type": "set",
-					"value": 1500
-				},
-				{
-					"path": [
-						"player",
-						"color",
-						"green"
-					],
-					"time": 2000,
-					"type": "change",
-					"value": 0.2
-				},
-				{
-					"path": [
-						"player",
-						"color",
-						"green"
-					],
-					"time": 5000,
-					"type": "change",
-					"value": 0.2
-				}
-			]
-		}
-	],
-	"reload": 1000,
-	"rotation": 2
-},
-"version": "0.3.4"
+		"controls" : {
+			"accelerate" : 16777232,
+			"brake" : 16777234,
+			"right" : 16777233,
+			"left" : 16777231,
+			"shoot" : 32,
+			"ability" : 65
+		},
+		"events" : [
+			{
+				"name": "ability",
+				"stats": [
+					{
+						"path": [
+							"player",
+							"reload"
+						],
+						"time": 2000,
+						"type": "set",
+						"value": 500
+					},
+					{
+						"path": [
+							"self",
+							"bullet",
+							"speed"
+						],
+						"time": 2000,
+						"type": "set",
+						"value": 1500
+					},
+					{
+						"path": [
+							"self",
+							"color",
+							"green"
+						],
+						"time": 2000,
+						"type": "change",
+						"value": 0.2
+					},
+					{
+						"path": [
+							"self",
+							"color",
+							"green"
+						],
+						"time": 5000,
+						"type": "change",
+						"value": 0.2
+					}
+				]
+			}
+		],
+		"reload": 1000,
+		"respawn": true,
+		"rotation": 2
+	}
+],
+"version": "0.5.0"
 } 
 ```
 ## Enemy
@@ -178,12 +181,6 @@ This is used to make the AI for the enemy. This should be a list with dictionari
 * strength is how hard the action should be pressed 1 is full power and 0 is no power.
 * time is how long this action should be done in milliseconds.
 * variance is by how much the time can vary ±. In the example above the variance is ±100 milliseconds.
-### bannedSpawn
-```
-[[200, 1720, 200, 880]]
-```
-This is used to ban a certain area where the enemy can not spawn in. You do this by putting an element into the list. Each element is ran through and banned for the enemy to spawn in. The area is calculated by using the first 2 numbers as the x coordinates of the rectangle and the other 2 as the y coordinates. So in this example the area blocked from spawning will be a rectangle with the coordinates (200, 200), (200, 880), (1720, 880), and (1720, 200). Note the coordinate size is 1920 by 1080 and (0, 0) is the top left corner.
-### Other entries
 * accelerate is how fast the enemy can accelerate.
 * brake is how fast the enemy can fly in reverse.
 * bullet has 2 entries one is color and the other speed. Color is the color of the bullet and is explained [here](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#color), and speed is just how fast the bullet is.
@@ -194,6 +191,12 @@ This is used to ban a certain area where the enemy can not spawn in. You do this
 * rotation is how fast the enemy can turn in radians per second.
 ## Global
 * backgroundColor is the color of the background and is explained [here](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#color) just ignore the section about alpha.
+### bannedSpawn
+```
+[[200, 1720, 200, 880]]
+```
+This is used to ban a certain area where the enemy can not spawn in. You do this by putting an element into the list. Each element is ran through and banned for the enemy to spawn in. The area is calculated by using the first 2 numbers as the x coordinates of the rectangle and the other 2 as the y coordinates. So in this example the area blocked from spawning will be a rectangle with the coordinates (200, 200), (200, 880), (1720, 880), and (1720, 200). Note the coordinate size is 1920 by 1080 and (0, 0) is the top left corner.
+Now back to the global characteristics
 * events is used for global events for details about this go to [Events](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#events).
 * friction is how much friction the game has. This value is how much the speed of the enemy/player is lowered every second. Ex if this were 0.2 then every second the enemy/player's speed would be lowered to 0.2 times what it was at the start(If the enemy/player is not accelerating or braking).
 ### Rounds
@@ -205,6 +208,14 @@ Now back to the global characteristics
 * scale is the size of all elements in the game.
 * waitAfterDeath is how long the game waits after the players death to return to the main menu.
 ## Player
+Player is a dictionary filled with individual players which are all an entry in the dictionary like shown below with 2 example players. The inside of those dictionaries are the stats of that player which are explained below
+```
+"player" : {
+	"player1" : {}
+	"player2" : {}
+}
+```
+### Stats
 * abilityReload is how long it takes before the player can use an ability. Abilities will start an event for help on how to use abilities go to [Events](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#events)
 * accelerate is how fast the player can accelerate.
 * brake is how fast the player can fly in reverse.
@@ -219,6 +230,7 @@ Now back to the global characteristics
 	* ability is the key used to activate the ability.
 * Events, this is used for the player events for details about this go to [Events](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#events).
 * reload is how fast the player can shoot in milliseconds.
+* respawn is if the player will respawn when all enemies are dead and a new round is started this does nothing when there is only one player.
 * rotation is how fast the player can turn in radians per second.
 ## Events
 ```
@@ -228,7 +240,7 @@ Now back to the global characteristics
 		"stats": [
 			{
 				"path": [
-					"player",
+					"enemy",
 					"reload"
 				],
 				"time": 2000,
@@ -237,7 +249,7 @@ Now back to the global characteristics
 			},
 			{
 				"path": [
-					"player",
+					"self",
 					"bullet",
 					"speed"
 				],
@@ -254,7 +266,7 @@ Events are triggered by their name and category. The name is the first key in th
 ### How to Style
 * name is the name of the event.
 The stats entry is another list of dictionaries each dictionary is one attribute that should be changed.
-* path is just the path that is used to change the attribute. As an example the example below it would change the player reload attribute.
+* path is just the path that is used to change the attribute. As an example the example below it would change the player reload attribute. self can be used as a shortcut to only change the stat of the player/enemy that caused the event. This only works on player or enemy events.
 * time is how long the stat is changed in milliseconds. 0 means that the change is permanent.
 * type is how it is changed the 2 options are set and change. Set means that the attribute is set to that value and change means that the attribute is changed by that amount.
 * value is the amount to what the attribute is set or changed by. 
@@ -283,8 +295,8 @@ The stats entry is another list of dictionaries each dictionary is one attribute
 	"red" : 1
 }
 ```
-Color is the color of the object it is in. Color should like like the example above with the one exception of the global backgroundColor which is missing alpha.
+Color is the color of the object it is in. Color should like like the example above with the one exception of the global backgroundColor which does not have alpha.
 * alpha is how translucent the color is. 0 is transparent and 1 opaque. 
 * blue, green, and red are used together to create the rgb color of your choice. These values should be from 0 to 1 with 0 being none of that color and 1 being all of that color. For some examples of colors go to the [Godot user guide](https://docs.godotengine.org/en/stable/classes/class_color.html#constants) and look under constants.
 ***
-Note: Last updated for v0.4.1
+Note: Last updated for v0.5.0
