@@ -53,12 +53,38 @@ These are the default preferences underneath this will be an explanation for eac
 		"green" : 0.1,
 		"red" : 0.1
 	},
-	"bannedSpawn": [
+	"bannedSpawnEnemy": [
 		[
 			200,
 			1720,
 			200,
 			880
+		]
+	],
+	"bannedSpawnPlayer": [
+		[
+			0,
+			400,
+			0,
+			1080
+		],
+		[
+			1520,
+			1920,
+			0,
+			1080
+		],
+		[
+			0,
+			1920,
+			0,
+			400
+		],
+		[
+			0,
+			1920,
+			680,
+			1080
 		]
 	],
 	"events": [
@@ -159,7 +185,8 @@ These are the default preferences underneath this will be an explanation for eac
 					}
 				]
 			}
-		],
+		],,
+		"noEnemySpawnRadius": 300,
 		"reload": 1000,
 		"respawn": true,
 		"rotation": 2
@@ -192,10 +219,11 @@ This is used to make the AI for the enemy. This should be a list with dictionari
 ## Global
 * backgroundColor is the color of the background and is explained [here](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#color) just ignore the section about alpha.
 ### bannedSpawn
+This has 2 types bannedSpawnEnemy for the enemy and bannedSpawnPlayer for the player
 ```
 [[200, 1720, 200, 880]]
 ```
-This is used to ban a certain area where the enemy can not spawn in. You do this by putting an element into the list. Each element is ran through and banned for the enemy to spawn in. The area is calculated by using the first 2 numbers as the x coordinates of the rectangle and the other 2 as the y coordinates. So in this example the area blocked from spawning will be a rectangle with the coordinates (200, 200), (200, 880), (1720, 880), and (1720, 200). Note the coordinate size is 1920 by 1080 and (0, 0) is the top left corner.
+This is used to ban a certain area where the enemy/player can not spawn in. You do this by putting an element into the list. Each element is ran through and banned for the enemy to spawn in. The area is calculated by using the first 2 numbers as the x coordinates of the rectangle and the other 2 as the y coordinates. So in this example the area blocked from spawning will be a rectangle with the coordinates (200, 200), (200, 880), (1720, 880), and (1720, 200). Note the coordinate size is 1920 by 1080 and (0, 0) is the top left corner.
 Now back to the global characteristics
 * events is used for global events for details about this go to [Events](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#events).
 * friction is how much friction the game has. This value is how much the speed of the enemy/player is lowered every second. Ex if this were 0.2 then every second the enemy/player's speed would be lowered to 0.2 times what it was at the start(If the enemy/player is not accelerating or braking).
@@ -229,6 +257,7 @@ Player is a dictionary filled with individual players which are all an entry in 
 	* shoot is the key used for shooting.
 	* ability is the key used to activate the ability.
 * Events, this is used for the player events for details about this go to [Events](https://github.com/Lukasdotcom/Space-3/wiki/Preferences#events).
+* noEnemySpawnRadius is how far away the enemy has t be from that player to spawn.
 * reload is how fast the player can shoot in milliseconds.
 * respawn is if the player will respawn when all enemies are dead and a new round is started this does nothing when there is only one player.
 * rotation is how fast the player can turn in radians per second.
@@ -285,6 +314,7 @@ The stats entry is another list of dictionaries each dictionary is one attribute
 #### Player Events
 * ability event which is triggered when the player uses their ability.
 * shoot event which is triggered when a player shoots their weapon.
+* spawn event which is triggered when a player spawns.
 * wallBounce event which is triggered when the player bounces of the wall.
 ## Color
 ```
@@ -299,4 +329,4 @@ Color is the color of the object it is in. Color should like like the example ab
 * alpha is how translucent the color is. 0 is transparent and 1 opaque. 
 * blue, green, and red are used together to create the rgb color of your choice. These values should be from 0 to 1 with 0 being none of that color and 1 being all of that color. For some examples of colors go to the [Godot user guide](https://docs.godotengine.org/en/stable/classes/class_color.html#constants) and look under constants.
 ***
-Note: Last updated for v0.5.0
+Note: Last updated for v0.5.2
